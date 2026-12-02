@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+  - packages/adapters/*
+
+onlyBuiltDependencies:
+  - electron
+  - node-pty
+  - esbuild
+
+autoInstallPeers: true
+strictPeerDependencies: false

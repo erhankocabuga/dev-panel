@@ -1,0 +1,9 @@
+[tool.poetry]
+name = "cli"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+click = "^8"
+
+[tool.poetry.scripts]
+serve = "cli.app:main"

@@ -1,0 +1,6 @@
+[project]
+name = "lib"
+dependencies = ["attrs"]
+
+[dependency-groups]
+dev = ["pytest>=8", { include-group = "lint" }]

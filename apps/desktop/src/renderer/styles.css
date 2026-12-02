@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--dl-bg);
+  --color-sidebar: var(--dl-sidebar);
+  --color-nav-active: var(--dl-nav-active);
+  --color-line-strong: var(--dl-line-strong);
+  --color-panel: var(--dl-panel);
+  --color-panel2: var(--dl-panel2);
+  --color-card: var(--dl-card);
+  --color-pop: var(--dl-pop);
+  --color-hover: var(--dl-hover);
+  --color-line: var(--dl-line);
+  --color-fg: var(--dl-fg);
+  --color-muted: var(--dl-muted);
+  --color-accent: var(--dl-accent);
+  --color-accent-fg: var(--dl-accent-fg);
+  --color-accent-text: var(--dl-accent-text);
+  --color-danger: var(--dl-danger);
+  --color-ok: var(--dl-ok);
+  --color-warn: var(--dl-warn);
+  --color-rt-node: var(--dl-rt-node);
+  --color-rt-dotnet: var(--dl-rt-dotnet);
+  --color-rt-python: var(--dl-rt-python);
+  --shadow-pop: var(--dl-shadow-pop);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Dark tokens (default). Neutral greys after Docker Desktop: darker sidebar, lighter content. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --dl-bg: #11151a;
+  --dl-sidebar: #0c0e10;
+  --dl-nav-active: #101f36;
+  --dl-panel: #161a20;
+  --dl-panel2: #1c2128;
+  --dl-card: #14181e;
+  --dl-pop: #1a1e25;
+  --dl-hover: rgb(255 255 255 / 0.05);
+  --dl-line: #2f3339;
+  --dl-line-strong: #484b4f;
+  --dl-fg: #e6e8eb;
+  --dl-muted: #9a9fa6;
+  --dl-accent: #2e6cf5;
+  --dl-accent-fg: #ffffff;
+  --dl-accent-text: #6f9bff;
+  --dl-danger: #ff6b7a;
+  --dl-ok: #34d399;
+  --dl-warn: #f5b84b;
+  --dl-rt-node: #34d399;
+  --dl-rt-dotnet: #a78bfa;
+  --dl-rt-python: #fbbf24;
+  --dl-term-bg: #0c0e10;
+  --dl-shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+/* Light tokens: OS preference unless the dark theme is forced. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --dl-bg: #ffffff;
+    --dl-sidebar: #f8f8f9;
+    --dl-nav-active: #d4def7;
+    --dl-panel: #ffffff;
+    --dl-panel2: #f3f4f6;
+    --dl-card: #ffffff;
+    --dl-pop: #ffffff;
+    --dl-hover: rgb(0 0 0 / 0.04);
+    --dl-line: #e3e3e5;
+    --dl-line-strong: #c4c4c4;
+    --dl-fg: #17181a;
+    --dl-muted: #66696f;
+    --dl-accent: #1b58ea;
+    --dl-accent-fg: #ffffff;
+    --dl-accent-text: #1b58ea;
+    --dl-danger: #d4284a;
+    --dl-ok: #297469;
+    --dl-warn: #a35f08;
+    --dl-rt-node: #0b8a5c;
+    --dl-rt-dotnet: #6d3fe0;
+    --dl-rt-python: #9a5b00;
+    --dl-term-bg: #ffffff;
+    --dl-shadow-pop: 0 12px 32px rgb(0 0 0 / 0.14);
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --dl-bg: #ffffff;
+  --dl-sidebar: #f8f8f9;
+  --dl-nav-active: #d4def7;
+  --dl-panel: #ffffff;
+  --dl-panel2: #f3f4f6;
+  --dl-card: #ffffff;
+  --dl-pop: #ffffff;
+  --dl-hover: rgb(0 0 0 / 0.04);
+  --dl-line: #e3e3e5;
+  --dl-line-strong: #c4c4c4;
+  --dl-fg: #17181a;
+  --dl-muted: #66696f;
+  --dl-accent: #1b58ea;
+  --dl-accent-fg: #ffffff;
+  --dl-accent-text: #1b58ea;
+  --dl-danger: #d4284a;
+  --dl-ok: #297469;
+  --dl-warn: #a35f08;
+  --dl-rt-node: #0b8a5c;
+  --dl-rt-dotnet: #6d3fe0;
+  --dl-rt-python: #9a5b00;
+  --dl-term-bg: #ffffff;
+  --dl-shadow-pop: 0 12px 32px rgb(0 0 0 / 0.14);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--dl-bg);
+  color: var(--dl-fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dl-accent);
+  outline-offset: 1px;
+}
+
+:root[data-theme='dark'] .dl-logo-lift {
+  filter: brightness(1.9) saturate(1.2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .dl-logo-lift {
+    filter: brightness(1.9) saturate(1.2);
+  }
+}
+:root[data-theme='dark'] .dl-logo-mono {
+  filter: invert(1) brightness(0.92);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .dl-logo-mono {
+    filter: invert(1) brightness(0.92);
+  }
+}
+
+.xterm {
+  height: 100%;
+  padding: 6px 0 0 8px;
+}
+.xterm-viewport {
+  background-color: transparent !important;
+}
+
+/* App logo: gradient mark on light, white mark on dark. */
+.dl-logo-on-dark {
+  display: none;
+}
+:root[data-theme='dark'] .dl-logo-on-light {
+  display: none;
+}
+:root[data-theme='dark'] .dl-logo-on-dark {
+  display: inline;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .dl-logo-on-light {
+    display: none;
+  }
+  :root:not([data-theme='light']) .dl-logo-on-dark {
+    display: inline;
+  }
+}
+
+/* Typing caret of the sidebar slogan. */
+@keyframes dl-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.dl-caret {
+  animation: dl-caret 0.9s steps(1) infinite;
+}
+
+@keyframes dl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dl-spin {
+  animation: dl-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-spin,
+  .dl-caret {
+    animation: none;
+  }
+}

@@ -1,0 +1,54 @@
+# Keep product naming in sync with packages/shared/src/brand.ts.
+appId: dev.devpanel.app
+productName: Dev Panel
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+asar: true
+asarUnpack:
+  # node-pty is loaded both by Main and by the detached Terminal Host.
+  - "**/node_modules/node-pty/**"
+npmRebuild: false
+electronFuses:
+  # runAsNode stays enabled: the Terminal Host runs the app binary in Node mode.
+  runAsNode: true
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  hardenedRuntime: true
+  # Unsigned releases for now: "-" signs ad hoc, which Apple Silicon needs for the app to start at all
+  # (users still confirm it once in System Settings, see README). A Developer ID replaces this later.
+  identity: "-"
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+  files:
+    - "!**/node_modules/node-pty/prebuilds/win32-*/**"
+  # Signing and notarization are configured via environment variables in CI.
+win:
+  files:
+    - "!**/node_modules/node-pty/prebuilds/darwin-*/**"
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+publish:
+  provider: github
+  owner: erhankocabuga
+  repo: devpanel
+  # Releases are created as drafts; publish them by hand on GitHub.
+  releaseType: draft

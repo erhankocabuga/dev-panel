@@ -1,0 +1,5 @@
+[packages]
+streamlit = "*"
+
+[requires]
+python_version = "3.11"

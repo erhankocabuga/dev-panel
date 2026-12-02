@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/devpanel/schema/v1.json",
+  "title": "DevPanel project file (.devpanel.json), version 1",
+  "description": "Run profiles for a project folder. Unknown properties are ignored by DevPanel. Runtime-only rules (cwd inside the folder, symbolic links, duplicate ids, 256 KB limit) are enforced by the app.",
+  "type": "object",
+  "required": ["version", "profiles"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Editor hint. Ignored by DevPanel."
+    },
+    "version": {
+      "const": 1,
+      "description": "File format version. Must be 1."
+    },
+    "defaultProfile": {
+      "$ref": "#/$defs/profileId",
+      "description": "The id of the profile to use by default. Must match a profile id in this file."
+    },
+    "profiles": {
+      "type": "array",
+      "description": "Run profiles for this folder.",
+      "items": { "$ref": "#/$defs/profile" }
+    }
+  },
+  "$defs": {
+    "profileId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-_]{0,31}$",
+      "description": "Lowercase letters, digits, hyphen and underscore; 1 to 32 characters; must not start with a hyphen or underscore."
+    },
+    "profile": {
+      "type": "object",
+      "required": ["id", "name", "command"],
+      "properties": {
+        "id": { "$ref": "#/$defs/profileId" },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Name shown in the DevPanel user interface."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["dev", "start", "test", "build", "watch", "custom"],
+          "description": "Used for grouping and icons."
+        },
+        "command": { "$ref": "#/$defs/command" },
+        "cwd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260,
+          "pattern": "^(?![/\\\\])(?![A-Za-z]:)",
+          "description": "Working directory relative to the project folder. Must not be absolute. Paths that leave the folder are rejected at runtime."
+        },
+        "env": {
+          "type": "object",
+          "description": "Extra environment variables for this profile. Do not store secrets here.",
+          "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$"
+          }
+        }
+      }
+    },
+    "command": {
+      "description": "A shell line, or a per-platform map of shell lines.",
+      "oneOf": [
+        { "$ref": "#/$defs/commandLine" },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "darwin": { "$ref": "#/$defs/commandLine" },
+            "win32": { "$ref": "#/$defs/commandLine" }
+          }
+        }
+      ]
+    },
+    "commandLine": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[^\\u0000-\\u001F\\u007F]+$",
+      "description": "Shell line. Control characters, including line breaks and tabs, are rejected."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "devpanel-monorepo",
+  "private": true,
+  "version": "1.0.5",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @devpanel/desktop dev",
+    "build": "pnpm --filter @devpanel/desktop build",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "postinstall": "node scripts/fix-node-pty.mjs && node scripts/ensure-electron.mjs",
+    "test:e2e": "pnpm build && node e2e/smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "eslint": "^9.39.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.1.1"
+  }
+}

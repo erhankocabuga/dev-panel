@@ -1,0 +1,1 @@
+{"name":"bun-app","scripts":{"serve":"bun run src/index.ts","test":"bun test","watch":"bun --watch src/index.ts"}}
